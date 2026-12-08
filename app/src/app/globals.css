@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-ticket: var(--ticket);
+  --color-ticket-foreground: var(--ticket-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-success-soft: var(--success-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-atkinson);
+  --font-mono: var(--font-martian);
+  --font-heading: var(--font-big-shoulders);
+  --shadow-brutal-sm: 3px 3px 0 0 var(--foreground);
+  --shadow-brutal: 4px 4px 0 0 var(--foreground);
+  --shadow-brutal-lg: 6px 6px 0 0 var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Palet "karcis & cap HADIR". Tanpa ungu. */
+  --background: #e8ebe3;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --primary: #2340d9;
+  --primary-foreground: #ffffff;
+  --secondary: #ffd23f;
+  --secondary-foreground: #141414;
+  --muted: #dce0d6;
+  --muted-foreground: #3d423b;
+  --accent: #ffd23f;
+  --accent-foreground: #141414;
+  --destructive: #c8312a;
+  --border: #141414;
+  --input: #141414;
+  --ring: #2340d9;
+  --ticket: #ffd23f;
+  --ticket-foreground: #141414;
+  --success: #0e7a4f;
+  --success-soft: #9fe3c1;
+  --warning: #f08a1c;
+  --warning-soft: #ffb347;
+  --chart-1: #2340d9;
+  --chart-2: #0e7a4f;
+  --chart-3: #ffd23f;
+  --chart-4: #f08a1c;
+  --chart-5: #3d423b;
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #141414;
+  --sidebar-primary: #2340d9;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffd23f;
+  --sidebar-accent-foreground: #141414;
+  --sidebar-border: #141414;
+  --sidebar-ring: #2340d9;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1, h2, h3, [data-slot="card-title"] {
+    @apply font-heading font-black tracking-normal;
+    line-height: 0.95;
+  }
+  ::selection {
+    @apply bg-ticket text-ticket-foreground;
+  }
+}
+/* Cap HADIR: satu-satunya animasi app. Cuma skala + opacity; kemiringan cap diatur
+   lewat utilitas rotate-* (properti `rotate` terpisah dari `transform`, jadi tidak bentrok). */
+@keyframes stamp-press {
+  0% { transform: scale(1.4); opacity: 0; }
+  60% { transform: scale(0.96); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.stamp { animation: stamp-press 180ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
+@media (prefers-reduced-motion: reduce) {
+  .stamp { animation: none; }
+}

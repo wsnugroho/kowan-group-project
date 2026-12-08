@@ -1,0 +1,19 @@
+{
+  "name": "warin",
+  "scripts": {
+    "dokku": {
+      "predeploy": "node scripts/migrate.mjs"
+    }
+  },
+  "healthchecks": {
+    "web": [
+      {
+        "type": "startup",
+        "name": "health",
+        "path": "/api/health",
+        "attempts": 5,
+        "wait": 3
+      }
+    ]
+  }
+}

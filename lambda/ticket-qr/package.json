@@ -1,0 +1,16 @@
+{
+  "name": "warin-ticket-qr",
+  "private": true,
+  "type": "module",
+  "description": "Lambda: generate QR tiket ke S3. @aws-sdk/client-s3 sudah ada di runtime Node.js Lambda.",
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-s3": "3.1182.0"
+  },
+  "scripts": {
+    "test:local": "node test-local.mjs",
+    "zip": "rm -rf node_modules && npm install --omit=dev && zip -qr ../ticket-qr.zip index.mjs package.json node_modules"
+  }
+}

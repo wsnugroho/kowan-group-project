@@ -1,0 +1,6 @@
+node_modules/
+.env*
+!.env.example
+.aws/
+lambda/*.zip
+.DS_Store

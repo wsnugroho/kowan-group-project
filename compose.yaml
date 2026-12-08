@@ -1,0 +1,34 @@
+# Layanan pendukung untuk development lokal.
+# Postgres menggantikan dokku-postgres, MinIO menggantikan S3 (API kompatibel S3).
+# Jalankan: docker compose up -d, lalu `npm run setup:local` di app/ (bikin bucket).
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: warin
+      POSTGRES_PASSWORD: warin
+      POSTGRES_DB: warin
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U warin"]
+      interval: 2s
+      retries: 20
+
+  minio:
+    image: elestio/minio:latest  # image resmi minio/minio sudah tidak dipublikasikan di Docker Hub
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: warin
+      MINIO_ROOT_PASSWORD: warin-secret
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+
+volumes:
+  db-data:
+  minio-data:

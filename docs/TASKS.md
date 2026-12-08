@@ -16,9 +16,9 @@ Target: URL HTTPS publik sudah menampilkan app kosong, dan DB sudah tersambung. 
 | [x] 0.3 | Scaffold `app/`: `create-next-app` (TS, Tailwind, App Router, `src/`), shadcn init, `output: "standalone"` | |
 | [x] 0.4 | `Dockerfile` multi-stage (deps → build → runner `node server.js`), cek `docker build` lokal | |
 | [x] 0.5 | `/api/health` + `app.json` (healthcheck + predeploy migrate) | |
-| [x] 0.6 | AWS: EC2 + DuckDNS (tanpa Elastic IP) + hop limit IMDS + swap + Dokku + plugin (DEPLOY.md §1–3) | |
-| [x] 0.7 | Dokku: app `warin`, `postgres:create` + `link`, env, deploy pertama, letsencrypt (DEPLOY.md §4–6) | |
-| [x] 0.8 | S3 bucket + CORS + Block Public Access ON (DEPLOY.md §7) | |
+| [x] 0.6 | AWS: EC2 + DuckDNS (tanpa Elastic IP) + hop limit IMDS + swap + Dokku + plugin (DEPLOY.md langkah 2–4 dan 7) | |
+| [x] 0.7 | Dokku: app `warin`, `postgres:create` + `link`, env, deploy pertama, letsencrypt (DEPLOY.md langkah 8–9) | |
+| [x] 0.8 | S3 bucket + CORS + Block Public Access ON (DEPLOY.md langkah 5) | |
 
 ✅ **Selesai kalau:** `https://warin.duckdns.org/api/health` mengembalikan `ok`.
 
@@ -70,7 +70,7 @@ Target: URL HTTPS publik sudah menampilkan app kosong, dan DB sudah tersambung. 
 
 | # | Task | PJ |
 |---|---|---|
-| [x] 3.1 | `lambda/ticket-qr`: kode, tes lokal ke MinIO, zip + deploy (DEPLOY.md §8), test invoke | |
+| [x] 3.1 | `lambda/ticket-qr`: kode, tes lokal ke MinIO, zip + deploy (DEPLOY.md langkah 6), test invoke | |
 | [x] 3.2 | `invokeTicketLambda()` dipanggil setelah pendaftaran commit (async, error di-log saja) | |
 | [x] 3.3 | Halaman `/t/[code]`: info event, kode teks, QR dari presigned GET, fallback "sedang dibuat" + auto-refresh, re-trigger setelah 30 detik | |
 | [x] 3.4 | Halaman check-in: `html5-qrcode` + input manual → action check-in atomik → tampilan ✅/⚠️/❌ besar + bunyi/getar | |
@@ -86,7 +86,7 @@ Target: URL HTTPS publik sudah menampilkan app kosong, dan DB sudah tersambung. 
 | [x] 4.2 | `/api/events/[id]/export` CSV (cek tenant) | |
 | [x] 4.3 | ~~Paket Free/Pro + halaman Paket~~ dikeluarkan dari MVP (8 Des): tabel `subscription` dihapus (migrasi 0004), kuota maksimal 5.000 untuk semua org | |
 | [x] 4.5 | Polish UI: empty state, loading, toast error, layout responsif di HP | |
-| [x] 4.6 | Backup DB ke S3 (DEPLOY.md §9), sudah jalan sekali lewat `postgres:export` + `aws s3 cp` dari EC2 | |
+| [x] 4.6 | Backup DB ke S3 (DEPLOY.md, "Backup database ke S3"), sudah jalan sekali lewat `postgres:export` + `aws s3 cp` dari EC2 | |
 | [x] 4.7 | Script seed data demo (2 org, 5 event dalam fase berbeda, antrean berjalan, sebagian sudah check-in) | |
 | [x] 4.8 | Nice-to-have #1 (role staf + undang anggota lewat link) | |
 

@@ -10,7 +10,7 @@ Nama app: **Warin**, SaaS war tiket untuk event gratis yang peminatnya membludak
 2. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): stack + alasan, diagram, data model, route, aturan tenant dan peran.
 3. [`docs/TASKS.md`](docs/TASKS.md): urutan implementasi per fase, berupa checklist. Kerjain dari atas ke bawah.
 4. [`docs/DESIGN.md`](docs/DESIGN.md): konsep visual, palet warna, tipografi, dan pemetaan komponen shadcn. **Wajib dibaca sebelum menyentuh UI.**
-5. [`docs/DEPLOY.md`](docs/DEPLOY.md): runbook AWS + Dokku (EC2, DuckDNS, S3, Lambda, Postgres, HTTPS).
+5. [`docs/DEPLOY.md`](docs/DEPLOY.md): panduan deploy dari nol ke AWS + Dokku (EC2, DuckDNS, S3, Lambda, Postgres, HTTPS).
 6. [`docs/LAPORAN.md`](docs/LAPORAN.md): kerangka laporan dan naskah video.
 
 ## Deadline

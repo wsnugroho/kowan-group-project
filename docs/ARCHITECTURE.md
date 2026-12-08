@@ -111,7 +111,7 @@ Browser mengupload poster **langsung ke S3** lewat presigned URL, jadi file tida
 └── compose.yaml              # Postgres + MinIO untuk dev lokal
 ```
 
-> Dokku men-deploy dari root repo. Karena app ada di `app/`, pakai `dokku builder:set warin build-dir app`, atau `git subtree push --prefix app dokku main` (lihat DEPLOY.md).
+> Dokku men-deploy dari root repo. Karena app ada di `app/`, pakai `dokku builder:set warin build-dir app` (lihat DEPLOY.md langkah 8).
 
 ## Data model
 

@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TD
     browser["Browser penyelenggara / peserta"]
-    duckdns["DuckDNS<br/>warin.duckdns.org"]
+    duckdns["DuckDNS<br/>nama.duckdns.org"]
 
     subgraph ec2["EC2 t3.medium · IP publik dinamis · LabInstanceProfile (LabRole)"]
         subgraph dokku["Dokku"]
@@ -59,7 +59,7 @@ Browser mengupload poster **langsung ke S3** lewat presigned URL, jadi file tida
 | Serverless | AWS Lambda (Node.js), dipanggil async | Generate QR dipisah dari request ambil tiket, jadi respons tetap cepat saat war. Contoh pola event-driven. |
 | Scan QR | `html5-qrcode` | Kamera HP langsung dari browser, tanpa aplikasi native. |
 | Compute + PaaS | EC2 + Dokku | Deploy dengan `git push` ala Heroku tapi self-hosted. Gratis di kredit Learner Lab. |
-| HTTPS + domain | `dokku-letsencrypt` + DuckDNS (`warin.duckdns.org`) | Kamera browser wajib HTTPS. IP publik EC2 berganti tiap instance di-start, jadi cron di EC2 memperbarui DuckDNS. Sertifikat terikat ke nama domain, bukan ke IP. |
+| HTTPS + domain | `dokku-letsencrypt` + DuckDNS (`<subdomain>.duckdns.org`) | Kamera browser wajib HTTPS. IP publik EC2 berganti tiap instance di-start, jadi cron di EC2 memperbarui DuckDNS. Sertifikat terikat ke nama domain, bukan ke IP. |
 | Kredensial AWS | Instance profile `LabInstanceProfile` | Tidak ada access key di kode atau env. Kredensial dirotasi otomatis oleh AWS. |
 
 ### Alternatif yang dipertimbangkan lalu ditolak
@@ -270,7 +270,7 @@ Di database perannya `owner` dan `member`. Semua dicek di server (`requireManage
 |---|---|---|
 | `DATABASE_URL` | `postgres://...` | otomatis dari `dokku postgres:link` |
 | `BETTER_AUTH_SECRET` | 32+ byte acak | `openssl rand -base64 32` |
-| `BETTER_AUTH_URL` / `APP_URL` | `https://warin.duckdns.org` | manual |
+| `BETTER_AUTH_URL` / `APP_URL` | `https://<subdomain>.duckdns.org` | manual |
 | `AWS_REGION` | `us-east-1` | manual |
 | `S3_BUCKET` | `warin-<kelompok>` | manual |
 | `TICKET_LAMBDA` | `warin-ticket-qr` | manual |

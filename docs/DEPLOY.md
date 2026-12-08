@@ -379,6 +379,6 @@ Security group `warin-sg` dan key pair `warin` tidak ditagih dan boleh dibiarkan
 ## Catatan
 
 - **Jangan menulis nilai asli di repo ini.** Repo publik: instance ID, IP, nama bucket, token DuckDNS, dan isi env disimpan di catatan tim, bukan di file mana pun di sini.
-- **Yang sudah diuji** (deploy acuan, 8 Des 2026, Dokku 0.38.34, plugin postgres 2.7.0, letsencrypt 0.25.2): seluruh alur di langkah 10 kecuali scan kamera dari HP, ditambah backup ke S3.
+- **Deploy resmi tim belum dibuat.** Panduan ini baru dicoba sekali di akun uji (8 Des 2026, Dokku 0.38.34, plugin postgres 2.7.0, letsencrypt 0.25.2): seluruh alur di langkah 10 kecuali scan kamera dari HP, ditambah backup ke S3. Centang task terkait di `TASKS.md` setelah deploy tim selesai.
 - **Yang belum diuji**: menyalakan ulang EC2 untuk membuktikan IP baru terlapor ke DuckDNS saat boot. Cron-nya sudah terpasang, tetapi belum pernah dicoba lewat stop lalu start.
 - **Kenapa DuckDNS, bukan Elastic IP**: Elastic IP memberi IP tetap tetapi tetap ditagih saat instance mati. DuckDNS gratis dan URL-nya enak dibaca. Bayarannya jeda beberapa menit setelah instance di-start dan kemungkinan diblokir pemblokir DNS tertentu.

@@ -54,4 +54,4 @@ Soal meminta tiga hal: arsitektur sistem, fitur, dan penjelasan aplikasi; screen
 | 8:30–9:30 | Multi-tenant + peran: org kedua dengan data terpisah, Staf tanpa CSV dan tanpa akses kelola event | |
 | 9:30–10:00 | Keterbatasan, future work, penutup | |
 
-Tips: rekam dalam satu sesi lab. Setelah start EC2, tunggu beberapa menit sampai `https://warin.duckdns.org/api/health` menjawab sebelum mulai merekam. Jalankan seed dulu supaya dashboard tidak kosong (war Seminar dibuka 15 menit setelah seed). Supaya antrean terlihat bergerak di video, set kecepatan kecil (mis. 2–5 orang/menit) dan kuota kecil. Siapkan minimal 2 HP: peserta dan scanner.
+Tips: rekam dalam satu sesi lab. Setelah start EC2, tunggu beberapa menit sampai `https://<subdomain>.duckdns.org/api/health` menjawab sebelum mulai merekam. Jalankan seed dulu supaya dashboard tidak kosong (war Seminar dibuka 15 menit setelah seed). Supaya antrean terlihat bergerak di video, set kecepatan kecil (mis. 2–5 orang/menit) dan kuota kecil. Siapkan minimal 2 HP: peserta dan scanner.

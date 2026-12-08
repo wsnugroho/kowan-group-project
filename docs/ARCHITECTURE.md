@@ -3,11 +3,11 @@
 ## Diagram
 
 ```
-                 HTTPS (Let's Encrypt, <app>.<ip>.sslip.io)
+                 HTTPS (Let's Encrypt, warin.duckdns.org)
 Browser penyelenggara / peserta
         │   (ruang tunggu mem-poll /api/queue tiap 3 detik)
         ▼
-┌──────────────── EC2 t3.medium (Elastic IP) ─────────────────┐
+┌───────── EC2 t3.medium (IP publik dinamis + DuckDNS) ───────┐
 │ Dokku                                                       │
 │  ├─ nginx (reverse proxy + TLS)                             │
 │  ├─ app "warin"  Next.js container ──┐                      │
@@ -30,7 +30,7 @@ Browser mengupload poster **langsung ke S3** lewat presigned URL, jadi file tida
 
 | Lapisan | Komponen |
 |---|---|
-| IaaS | EC2, Elastic IP, S3 |
+| IaaS | EC2, S3 |
 | PaaS | Dokku (build dari `git push`, routing, TLS, service DB) |
 | FaaS / serverless | AWS Lambda |
 | SaaS | Warin (produk yang dipakai tenant) |
@@ -49,7 +49,7 @@ Browser mengupload poster **langsung ke S3** lewat presigned URL, jadi file tida
 | Serverless | AWS Lambda (Node.js), dipanggil async | Generate QR dipisah dari request ambil tiket, jadi respons tetap cepat saat war. Contoh pola event-driven. |
 | Scan QR | `html5-qrcode` | Kamera HP langsung dari browser, tanpa aplikasi native. |
 | Compute + PaaS | EC2 + Dokku | Deploy dengan `git push` ala Heroku tapi self-hosted. Gratis di kredit Learner Lab. |
-| HTTPS | `dokku-letsencrypt` + sslip.io + Elastic IP | Kamera browser wajib HTTPS. Elastic IP menjaga IP (dan sertifikat) tetap sama walau lab di-restart. |
+| HTTPS + domain | `dokku-letsencrypt` + DuckDNS (`warin.duckdns.org`) | Kamera browser wajib HTTPS. IP publik EC2 berganti tiap instance di-start, jadi cron di EC2 memperbarui DuckDNS. Sertifikat terikat ke nama domain, bukan ke IP. |
 | Kredensial AWS | Instance profile `LabInstanceProfile` | Tidak ada access key di kode atau env. Kredensial dirotasi otomatis oleh AWS. |
 
 ### Alternatif yang dipertimbangkan lalu ditolak
@@ -59,6 +59,7 @@ Browser mengupload poster **langsung ke S3** lewat presigned URL, jadi file tida
 - **Full serverless (API Gateway + Lambda + DynamoDB)**: cold start dan pemodelan relasional di NoSQL menambah kompleksitas.
 - **Antrean dengan Redis/SQS + worker**: lebih skalabel untuk jutaan pengguna, tapi menambah layanan yang harus dijaga. Untuk skala tugas ini, Postgres + pelepasan lazy cukup dan mudah dibuktikan benar (`npm run queue:check`).
 - **WebSocket untuk ruang tunggu**: poll 3 detik lebih sederhana di belakang nginx Dokku dan cukup untuk tampilan posisi.
+- **Elastic IP (+ sslip.io)**: rencana awal. Memberi IP tetap, tetapi tetap ditagih saat instance mati, padahal Learner Lab menghentikan EC2 tiap sesi berakhir. Diganti DuckDNS: gratis dan URL-nya lebih rapi, dengan konsekuensi jeda DNS beberapa menit setelah instance di-start dan kemungkinan diblokir pemblokir DNS tertentu.
 - **Elastic Beanstalk**: kendali lebih sedikit dan dukungannya di Learner Lab tidak pasti. Dokku lebih transparan.
 - **Amazon SES (email)**: dibatasi di Learner Lab. Tiket disimpan di akun peserta (Tiket saya).
 
@@ -259,7 +260,7 @@ Di database perannya `owner` dan `member`. Semua dicek di server (`requireManage
 |---|---|---|
 | `DATABASE_URL` | `postgres://...` | otomatis dari `dokku postgres:link` |
 | `BETTER_AUTH_SECRET` | 32+ byte acak | `openssl rand -base64 32` |
-| `BETTER_AUTH_URL` / `APP_URL` | `https://warin.1-2-3-4.sslip.io` | manual |
+| `BETTER_AUTH_URL` / `APP_URL` | `https://warin.duckdns.org` | manual |
 | `AWS_REGION` | `us-east-1` | manual |
 | `S3_BUCKET` | `warin-<kelompok>` | manual |
 | `TICKET_LAMBDA` | `warin-ticket-qr` | manual |

@@ -16,9 +16,9 @@ Soal meminta tiga hal: arsitektur sistem, fitur, dan penjelasan aplikasi; screen
    - **Antrean tanpa worker**: kenapa Postgres (row lock, `SKIP LOCKED`, unique index parsial) cukup untuk skala ini, invarian terdaftar + dipegang ≤ kuota, dan hasil `npm run queue:check`
    - Model multi-tenancy: shared database + `org_id` (pool model). Bandingkan dengan DB-per-tenant (silo) dan jelaskan alasan memilih pool.
    - Data model (ERD): organization, event, queue_entry, registration
-5. **Pilihan teknologi + alasan**: tabel dari `ARCHITECTURE.md` + alternatif yang ditolak (termasuk Redis/SQS dan WebSocket untuk antrean).
+5. **Pilihan teknologi + alasan**: tabel dari `ARCHITECTURE.md` + alternatif yang ditolak (termasuk Redis/SQS dan WebSocket untuk antrean, serta Elastic IP yang diganti DuckDNS).
 6. **Aspek non-fungsional** (nyambung ke materi kuliah)
-   - *Availability*: healthcheck + zero-downtime deploy Dokku, backup DB ke S3, Elastic IP. Posisi antrean tersimpan di DB, jadi peserta tidak kehilangan nomor kalau HP mati atau container restart.
+   - *Availability*: healthcheck + zero-downtime deploy Dokku, backup DB ke S3, URL tetap lewat DuckDNS walau IP EC2 berganti tiap sesi lab (ada jeda DNS beberapa menit setelah start). Posisi antrean tersimpan di DB, jadi peserta tidak kehilangan nomor kalau HP mati atau container restart.
    - *Performance*: lonjakan klik diserap antrean (poll ringan 3 detik, satu statement per klik), upload langsung ke S3, QR async di Lambda, index DB. Lampirkan hasil uji beban (TASKS 5.5) kalau sempat.
    - *Fairness & konsistensi*: FIFO, satu akun satu nomor dan satu tiket, kursi dijamin selama 5 menit, tidak pernah oversell.
    - *Security*: HTTPS, bucket private + presigned URL, instance profile tanpa access key, isolasi tenant, peran dicek di server (Staf tanpa data kontak/CSV), password di-hash (Better Auth).
@@ -40,7 +40,7 @@ Soal meminta tiga hal: arsitektur sistem, fitur, dan penjelasan aplikasi; screen
 - [ ] Tim: undang Staf
 - [ ] Bukti isolasi: org kedua (BEM) dengan dashboard sendiri
 - [ ] Output `npm run queue:check` (semua lulus)
-- [ ] AWS: EC2 (instance profile + Elastic IP), S3 (folder posters/tickets), Lambda (monitoring invocations)
+- [ ] AWS: EC2 (instance profile, IP publik otomatis tanpa Elastic IP), S3 (folder posters/tickets), Lambda (monitoring invocations)
 - [ ] Dokku: `dokku apps:report warin`, `dokku postgres:info warin-db`, output `git push dokku main`
 
 ## Video (deadline 20 Des 2026, 10 menit)
@@ -54,4 +54,4 @@ Soal meminta tiga hal: arsitektur sistem, fitur, dan penjelasan aplikasi; screen
 | 8:30–9:30 | Multi-tenant + peran: org kedua dengan data terpisah, Staf tanpa CSV dan tanpa akses kelola event | |
 | 9:30–10:00 | Keterbatasan, future work, penutup | |
 
-Tips: rekam dalam satu sesi lab. Jalankan seed dulu supaya dashboard tidak kosong (war Seminar dibuka 15 menit setelah seed). Supaya antrean terlihat bergerak di video, set kecepatan kecil (mis. 2–5 orang/menit) dan kuota kecil. Siapkan minimal 2 HP: peserta dan scanner.
+Tips: rekam dalam satu sesi lab. Setelah start EC2, tunggu beberapa menit sampai `https://warin.duckdns.org/api/health` menjawab sebelum mulai merekam. Jalankan seed dulu supaya dashboard tidak kosong (war Seminar dibuka 15 menit setelah seed). Supaya antrean terlihat bergerak di video, set kecepatan kecil (mis. 2–5 orang/menit) dan kuota kecil. Siapkan minimal 2 HP: peserta dan scanner.

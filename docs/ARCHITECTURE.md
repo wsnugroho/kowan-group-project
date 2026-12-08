@@ -2,22 +2,32 @@
 
 ## Diagram
 
-```
-                 HTTPS (Let's Encrypt, warin.duckdns.org)
-Browser penyelenggara / peserta
-        │   (ruang tunggu mem-poll /api/queue tiap 3 detik)
-        ▼
-┌───────── EC2 t3.medium (IP publik dinamis + DuckDNS) ───────┐
-│ Dokku                                                       │
-│  ├─ nginx (reverse proxy + TLS)                             │
-│  ├─ app "warin"  Next.js container ──┐                      │
-│  └─ service "warin-db"  Postgres ◄───┘ DATABASE_URL         │
-│ Instance profile: LabInstanceProfile (LabRole)              │
-└───────────┬───────────────────────┬─────────────────────────┘
-            │ presigned PUT/GET     │ Invoke (async, Event)
-            ▼                       ▼
-     S3 bucket (private)  ◄──── Lambda "warin-ticket-qr"
-     posters/, tickets/          tulis tickets/{code}.png
+```mermaid
+flowchart TD
+    browser["Browser penyelenggara / peserta"]
+    duckdns["DuckDNS<br/>warin.duckdns.org"]
+
+    subgraph ec2["EC2 t3.medium · IP publik dinamis · LabInstanceProfile (LabRole)"]
+        subgraph dokku["Dokku"]
+            nginx["nginx<br/>reverse proxy + TLS (Let's Encrypt)"]
+            app["app warin<br/>container Next.js"]
+            db[("service warin-db<br/>PostgreSQL")]
+        end
+        cron["cron duckdns-update<br/>saat boot + tiap 5 menit"]
+    end
+
+    s3[("S3 bucket (private)<br/>posters/ · tickets/ · backups/")]
+    lambda["Lambda warin-ticket-qr"]
+
+    browser -. "DNS" .-> duckdns
+    cron -- "perbarui IP" --> duckdns
+    browser -- "HTTPS, poll /api/queue tiap 3 detik" --> nginx
+    nginx --> app
+    app -- "DATABASE_URL" --> db
+    app -- "buat presigned URL" --> s3
+    browser -- "presigned PUT / GET" --> s3
+    app -- "Invoke (async, Event)" --> lambda
+    lambda -- "tulis tickets/{code}.png" --> s3
 ```
 
 Browser mengupload poster **langsung ke S3** lewat presigned URL, jadi file tidak lewat server app.
